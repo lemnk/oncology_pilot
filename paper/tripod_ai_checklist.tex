@@ -1,0 +1,122 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tgtermes}
+\usepackage[scale=0.92]{tgheros}
+\usepackage[scale=0.86]{tgcursor}
+\usepackage{microtype}
+\usepackage[margin=0.7in,top=0.75in,bottom=0.75in,headheight=15pt]{geometry}
+\usepackage{xurl}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=navyurl]{hyperref}
+
+\definecolor{navyurl}{HTML}{1B4965}
+\definecolor{rulegray}{HTML}{4A5568}
+\definecolor{mutedtext}{HTML}{4A5568}
+
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.28}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray!40}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\sffamily\color{mutedtext} Beyene (2026) \textbar{} Completed TRIPOD+AI Checklist}
+\fancyhead[R]{\footnotesize\sffamily\color{mutedtext} \textit{npj Digital Medicine} submission}
+\fancyfoot[C]{\footnotesize\sffamily\color{mutedtext} Page \thepage{} of \pageref{LastPage}}
+
+\begin{document}
+
+{\sffamily\bfseries\Large TRIPOD+AI Reporting Checklist\par}
+\vspace{3pt}
+{\sffamily\small\color{mutedtext}
+Manuscript: \textit{Institutional shortcut learning and mitigation across multimodal oncology foundation models for survival prediction}\\
+Author: Naol Beyene (Independent Researcher, Jackson, MS, USA; ORCID: \href{https://orcid.org/0009-0009-0606-7285}{0009-0009-0606-7285})\\
+Guideline reference: Collins, G.\ S.\ et al.\ TRIPOD+AI statement. \textit{BMJ} \textbf{385}, e078378 (2024).\par}
+\vspace{8pt}
+
+\sffamily\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.20in} >{\raggedleft\arraybackslash}p{0.34in} >{\raggedright\arraybackslash}p{2.50in} >{\raggedright\arraybackslash}p{2.50in}@{}}
+\toprule
+\textbf{Section / Topic} & \textbf{Item} & \textbf{Checklist Criterion} & \textbf{Reported in Manuscript (Section / Location)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Section / Topic} & \textbf{Item} & \textbf{Checklist Criterion} & \textbf{Reported in Manuscript (Section / Location)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\textit{\color{mutedtext}Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{Title} & 1 & Identify the study as developing, validating, or updating a multivariable prediction model, target population, and outcome. & Title (``Institutional shortcut learning and mitigation across multimodal oncology foundation models for survival prediction''). \\
+\addlinespace[3pt]
+
+\textbf{Abstract} & 2 & Provide a summary of objectives, study design, setting, participants, sample size, predictors, outcome, statistical analysis, results, and conclusions. & Abstract (148 words, unstructured per \textit{npj Digital Medicine} format; reports $N = 8,965$ unique patients, internal/external splits, exact accuracies, C-indices, and two-sided $P$ values). \\
+\addlinespace[3pt]
+
+\textbf{Introduction} & 3a & Explain the healthcare context and rationale for auditing/developing the prognostic models, referencing existing benchmarks. & Opening unheaded Introduction, paragraphs 1--3 (clinical deployment risk of hospital/censoring shortcuts and pretraining circularity). \\
+ & 3b & Specify the study objectives, including internal unseen-hospital auditing and external zero-shot validation. & Opening unheaded Introduction, paragraph 4. \\
+\addlinespace[3pt]
+
+\textbf{Methods: Source of data} & 4a & Describe the sources of data separately for development, internal unseen-hospital validation, and external validation. & Methods $\to$ \textit{Study cohorts and outcome definitions} (TCGA-CDR, TCGA-Reports, HONeYBEE, TRIDENT \texttt{uni2h\_features}/\texttt{virchow2\_features}, GDC CPTAC-3, METABRIC, OncoSG). \\
+ & 4b & Specify key study dates / repository versions. & Methods $\to$ \textit{Study cohorts and outcome definitions} \& \textit{Data availability}. \\
+\addlinespace[3pt]
+
+\textbf{Participants} & 5a & Specify key study setting, contributing Tissue Source Sites ($S = 292$), and inclusion criteria (diagnostic primary solid tumors with survival follow-up $> 0$). & Methods $\to$ \textit{Study cohorts and outcome definitions}; Table~1. \\
+ & 5b & Describe treatments received if relevant / registry observational context. & Discussion (observational multi-center surgical/registry cohorts) \& Methods $\to$ \textit{Study cohorts and outcome definitions}. \\
+ & 5c & Give details of any inequities / demographic and institutional case-mix heterogeneity. & Results $\to$ \textit{Hospital identity and censoring confounding in TCGA} (192-fold censoring follow-up differences; within-stage site stratification). \\
+\addlinespace[3pt]
+
+\textbf{Outcome} & 6a & Clearly define outcomes predicted (OS, DSS, PFS in months from initial pathologic diagnosis) and how/when assessed. & Methods $\to$ \textit{Study cohorts and outcome definitions} (curated TCGA-CDR and GDC/cBioPortal survival endpoints). \\
+ & 6b & Report any actions to blind assessment of outcome or prevent post-baseline leakage. & Results $\to$ \textit{Post-baseline text and pan-cancer representation circularity} \& Methods $\to$ \textit{Foundation-model representations} (stripping post-surgical addenda; auditing SeNMo pretraining circularity). \\
+\addlinespace[3pt]
+
+\textbf{Predictors} & 7a & Clearly define all predictors / foundation-model embeddings (GatorTron, MedGemma, SeNMo, sparse UNI, full-slide UNI2-h, Virchow2, TF-IDF, 281-gene hallmark RNA, CAP 5-field schema). & Methods $\to$ \textit{Foundation-model representations and full-slide feature aggregation}. \\
+ & 7b & Report how predictors were measured/pooled (mean vs L2-normalized patch pooling; deterministic \texttt{-DX1} slide selection) and ensure baseline-only availability at deployment. & Methods $\to$ \textit{Foundation-model representations}, \textit{ConceptSISC}, and \textit{ChronoDistill} (zero clinical table for ConceptSISC; H\&E WSI only for ChronoDistill at test time). \\
+\addlinespace[3pt]
+
+\textbf{Sample size} & 8 & Explain how study size was arrived at (all eligible cases across the 10 largest paired TCGA solid cancers and all matched external cases in METABRIC, OncoSG, and CPTAC-3). & Methods $\to$ \textit{Study cohorts and outcome definitions}; Tables~1--3 ($N = 5,584$ internal, $N = 3,381$ unique external; exact event counts per cohort). \\
+\addlinespace[3pt]
+
+\textbf{Missing data} & 9 & Describe handling of missing data (excluding concepts with $<40\%$ completeness in ConceptSISC; training-fold median imputation without test-fold leakage). & Methods $\to$ \textit{Foundation-model representations} \& \textit{Zero-table pathology concept bottleneck (ConceptSISC)}. \\
+\addlinespace[3pt]
+
+\textbf{Statistical analysis methods} & 10a & Describe how predictors were handled in modeling (\texttt{StandardScaler} fit strictly inside outer/inner training folds). & Methods $\to$ \textit{Statistical analysis and nested cross-validation}. \\
+ & 10b & Specify type of model, objective functions, and exact mathematical formulation (L2 Cox, IPCW Cox, Site-Stratified Cox, SISC-Cox, ConceptSISC, ChronoDistill). & Methods $\to$ \textit{Site-invariant censoring-orthogonal Cox regression}, \textit{ConceptSISC}, and \textit{ChronoDistill} (explicit convex equations and L-BFGS-B solver). \\
+ & 10c & For validation, describe how predictions were calculated on unseen hospitals and external cohorts (zero-shot linear risk $\mathbf{x}^\top \mathbf{w}$). & Methods $\to$ \textit{SISC-Cox}, \textit{ConceptSISC}, \textit{ChronoDistill}, and \textit{Statistical analysis}. \\
+ & 10d & Specify all measures used to assess model performance (per-fold Harrell C, within-hospital event-weighted C, Uno IPCW C, censoring-leakage $|C_{\text{cens}} - 0.5|$). & Methods $\to$ \textit{Hospital-identity probing and evaluation metrics}. \\
+ & 10e & Describe hyperparameter tuning and safeguards against data leakage (nested 3-fold inner hospital-disjoint \texttt{GroupKFold} inside every outer training fold; out-of-fold ridge concept fitting). & Methods $\to$ \textit{Zero-table pathology concept bottleneck} \& \textit{Statistical analysis and nested cross-validation}. \\
+\addlinespace[3pt]
+
+\textbf{Class imbalance / Censoring} & 11 & Explain any methods used to address censoring shift or site imbalance (IPCW comparison, site-stratified partial likelihood, reverse-Cox censoring orthogonality). & Results $\to$ \textit{Convex site-invariant regularization} \& Methods $\to$ \textit{SISC-Cox}. \\
+\addlinespace[3pt]
+
+\textbf{Fairness \& Site heterogeneity} & 12 & Describe methods used to evaluate performance across institutions/hospitals and ancestry-distinct cohorts (292 TCGA sites, East Asian OncoSG LUAD, CPTAC-3, METABRIC). & Results $\to$ \textit{Institutional decodability}, \textit{Multi-consortium transcriptomic external validation}, and \textit{Full-slide pathology encoders}; Figs.~1--4. \\
+\addlinespace[3pt]
+
+\textbf{Model output \& Updating} & 13 & Specify output format (continuous log-hazard risk score; unsupervised target recentering sensitivity test). & Results $\to$ \textit{Full-slide pathology encoders} \& Methods $\to$ \textit{Hospital-identity probing and evaluation metrics}. \\
+\addlinespace[3pt]
+
+\textbf{Open science \& AI disclosure} & 14--17 & Provide data availability, code availability, funding/competing interests, ethical status (public de-identified data), and transparent AI tool disclosure. & Methods $\to$ \textit{Reporting standards and computational tool disclosure}, \textit{Data availability}, \textit{Code availability}, and \textit{Competing interests}. \\
+\addlinespace[3pt]
+
+\textbf{Results: Participants} & 18 & Report flow/numbers of participants and outcome events in each internal and external cohort. & Results (all subsections) and Tables~1, 2, and 3 ($N$, site counts, OS deaths, DSS events, median patches per slide). \\
+\addlinespace[3pt]
+
+\textbf{Model development \& performance} & 19--22 & Report internal random-CV vs unseen-hospital performance, external zero-shot performance, confidence intervals, and ablations. & Results (all 6 subsections), Figs.~1--4, and Tables~1--3 (Wilcoxon signed-rank $P$ values and 5,000-resample paired stratified bootstrap 95\% CIs). \\
+\addlinespace[3pt]
+
+\textbf{Discussion: Interpretation \& Limitations} & 23--27 & Discuss clinical risks of institutional shortcuts, negative findings/limitations (non-significant OS SISC-Cox alone, small-cohort CPTAC death counts, mean vs ABMIL pooling, small-$N$ GBM RNA teacher overfitting), and actionable pre-deployment diagnostic workflow. & Discussion, paragraphs 1--4 (complete governance rule and four explicit methodological limitations). \\
+\end{longtable}
+
+\end{document}
