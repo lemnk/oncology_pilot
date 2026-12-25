@@ -6,6 +6,7 @@
 \usepackage[scale=0.92]{tgheros}
 \usepackage{microtype}
 \usepackage[margin=0.70in]{geometry}
+\usepackage{xurl}
 \usepackage{xcolor}
 \usepackage{setspace}
 \usepackage{enumitem}
@@ -26,7 +27,7 @@
 {\sffamily\bfseries\large Naol Beyene}\par\vspace{1pt}
 {\sffamily\small\color{mutedtext}
 Independent Researcher, Jackson, MS, USA \;\textbar{}\; Email: \href{mailto:naolzed6@gmail.com}{naolzed6@gmail.com}\\
-ORCID: \href{https://orcid.org/0009-0009-0606-7285}{https://orcid.org/0009-0009-0606-7285} \;\textbar{}\; Code: \mbox{\url{https://github.com/lemnk/oncology_pilot}}\par}
+ORCID: \href{https://orcid.org/0009-0009-0606-7285}{https://orcid.org/0009-0009-0606-7285} \;\textbar{}\; Code: \url{https://github.com/lemnk/oncology_pilot}\par}
 \vspace{5pt}
 {\color{rulegray!60}\hrule height 0.6pt}
 \vspace{10pt}
@@ -46,11 +47,11 @@ This manuscript directly addresses a validation gap highlighted in \textit{npj D
 
 \begin{enumerate}[leftmargin=18pt, itemsep=3pt, topsep=2pt]
 \item \textbf{Pervasive institutional fingerprinting and censoring confounding:} Linear probes decode submitting hospital at 92--95\% accuracy from clinical language models (GatorTron, MedGemma) and 86--94\% from full-slide 20$\times$ pathology encoders (UNI2-h, Virchow2). Because administrative censoring varies up to 192-fold across hospitals and correlates negatively with site mortality in nine of ten cancers, standard survival models degrade significantly on unseen hospitals ($P \le 0.0059$).
-\item \textbf{Pretraining circularity versus a multi-consortium negative control:} Pan-cancer survival-supervised embeddings (SeNMo) inflate internal TCGA disease-specific survival by $+0.075$ over progression-free survival ($P = 0.0039$) and transfer zero-shot across unrelated organs. In contrast, a clean 281-gene baseline hallmark transcriptomic panel exhibits much lower hospital decodability (25.0\%), shows no internal unseen-hospital drop, and preserves mean external concordance across eight cohorts in METABRIC, CPTAC-3, and OncoSG ($N = 3,277$; mean $0.623 \to 0.627$, with cohort-specific attenuation in METABRIC and OncoSG).
-\item \textbf{Diagnostic-guided, test-time site-free mitigation:} Guided by a pre-deployment hospital-probe heuristic, zero-table pathology concept extraction (ConceptSISC) restores unseen-hospital text survival without clinical tables at inference, and within-hospital clinical-to-histopathology distillation (ChronoDistill) improves zero-shot external CPTAC-3 H\&E survival ($N = 509$, 250 deaths; DerSimonian--Laird pooled $\Delta C = +0.029$, $P = 0.0087$, $I^2 = 0\%$) with a consistent directional trend in a subsampled Gated-ABMIL sensitivity check ($P = 0.071$).
+\item \textbf{Pretraining circularity versus a multi-consortium negative control:} Pan-cancer survival-supervised embeddings (SeNMo) inflate internal TCGA disease-specific survival by $+0.075$ over progression-free survival ($P = 0.0039$) and transfer zero-shot across unrelated organs. In contrast, a clean 281-gene baseline hallmark transcriptomic panel exhibits lower hospital decodability (25.0\%), shows virtually no internal unseen-hospital drop, and preserves mean external concordance across eight cohorts in METABRIC, CPTAC-3, and OncoSG ($N = 3,277$; mean $0.623 \to 0.627$, with cohort-specific attenuation in METABRIC and OncoSG).
+\item \textbf{Diagnostic-guided, test-time site-free mitigation:} Guided by a pre-deployment hospital-probe heuristic, zero-table pathology concept extraction (ConceptSISC) restores unseen-hospital text survival without clinical tables at inference, and within-hospital clinical-to-histopathology distillation (ChronoDistill) improves zero-shot external CPTAC-3 H\&E survival ($N = 509$, 250 deaths; DerSimonian--Laird pooled $\Delta C = +0.029$, $P = 0.0087$, $I^2 = 0\%$) and recovers baseline performance in a subsampled Gated-ABMIL sensitivity check ($0.509 \to 0.539$, $P = 0.071$).
 \end{enumerate}
 
-All datasets are publicly accessible with pinned repository commit SHAs, full reproduction code is available at \mbox{\url{https://github.com/lemnk/oncology_pilot}}, and a completed 27-item TRIPOD+AI checklist and Supplementary Information (including PROBAST+AI and CLAIM~2024 compliance) are enclosed. This work was conducted independently without external funding, has not been published elsewhere, and is not under consideration by another journal.
+All datasets are publicly accessible with pinned repository commit SHAs, full reproduction code is available at \url{https://github.com/lemnk/oncology_pilot}, and a completed 27-item TRIPOD+AI checklist and Supplementary Information (including PROBAST+AI and CLAIM~2024 reporting) are enclosed. This work was conducted independently without external funding, has not been published elsewhere, and is not under consideration by another journal.
 
 \textbf{Suggested Peer Reviewers (no conflicts of interest):}
 \begin{itemize}[leftmargin=16pt, itemsep=2pt, topsep=2pt]

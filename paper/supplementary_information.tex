@@ -75,7 +75,7 @@ Across five independent randomized hospital-disjoint 5-fold \texttt{GroupKFold} 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{../results/figures/figS3_abmil_and_incremental_clinical_utility.pdf}
-  \caption*{\textbf{Supplementary Fig.~S3 \textbar{} External CPTAC-3 DerSimonian--Laird random-effects meta-analysis, incremental clinical utility, and Gated-ABMIL ablation.} \textbf{a}, Per-cancer 10,000-resample paired bootstrap 95\% CIs and DerSimonian--Laird random-effects pooled $\Delta C$ for ChronoDistill versus standard Cox on external CPTAC-3 UNI2-h ($\Delta C = +0.029$, 95\% CI $[+0.007, +0.051]$, $P = 0.0087$, $I^2 = 0.0\%$). \textbf{b}, Incremental prognostic discrimination on CPTAC-3 comparing clinical-only (age + AJCC stage, mean 0.612), clinical plus standard WSI (0.612), and clinical plus ChronoDistill WSI (0.628; improving 4 of 5 cancers). \textbf{c}, Gated-ABMIL versus mean-pooled UNI2-h comparison on paired TCGA $\to$ CPTAC-3 cohorts.}
+  \caption*{\textbf{Supplementary Fig.~S3 \textbar{} External CPTAC-3 DerSimonian--Laird random-effects meta-analysis, incremental clinical utility, and subsampled Gated-ABMIL sensitivity check.} \textbf{a}, Per-cancer 10,000-resample paired bootstrap 95\% CIs and DerSimonian--Laird random-effects pooled $\Delta C$ for ChronoDistill versus standard Cox on external CPTAC-3 UNI2-h ($\Delta C = +0.029$, 95\% CI $[+0.007, +0.051]$, $P = 0.0087$, $I^2 = 0.0\%$). \textbf{b}, Incremental prognostic discrimination on CPTAC-3 comparing clinical-only (age + AJCC stage, mean 0.611), clinical plus standard WSI (0.612), and clinical plus ChronoDistill WSI (0.628; improving 4 of 5 cancers). \textbf{c}, Subsampled Gated-ABMIL sensitivity check versus mean-pooled UNI2-h on paired TCGA $\to$ CPTAC-3 cohorts.}
 \end{figure}
 
 \clearpage
@@ -83,7 +83,7 @@ Across five independent randomized hospital-disjoint 5-fold \texttt{GroupKFold} 
 
 \begin{table}[H]
 \centering\sffamily\scriptsize
-\caption*{\textbf{Supplementary Table S1 \textbar{} TCGA-Reports 512-token truncation ablation across 10 solid cancers.} Fraction of reports exceeding 512 tokens, 5-fold hospital classification accuracy, and unseen-hospital OS C-index for head-512, tail-512, and full-report TF-IDF representations.}
+\caption*{\textbf{Supplementary Table S1 \textbar{} TCGA-Reports 512-token truncation ablation across 10 solid cancers.} Fraction of reports exceeding 512 tokens (10-cancer mean 62.6\%), 5-fold hospital classification accuracy, and unseen-hospital OS C-index for head-512, tail-512, and full-report TF-IDF representations.}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 \textbf{Cancer} & \textbf{$N$} & \textbf{Med.\ Words} & \textbf{$>512$ tok} & \textbf{Head Site} & \textbf{Tail Site} & \textbf{Full Site} & \textbf{Head OS} & \textbf{Tail OS} & \textbf{Full OS} \\
@@ -134,7 +134,7 @@ DSS & PAAD & 175 & 0.498 & 0.558 & 0.508 & 33.3\% & 25.8\% \\
 
 \begin{table}[H]
 \centering\sffamily\scriptsize
-\caption*{\textbf{Supplementary Table S3 \textbar{} Informative institutional censoring proof, within-stage censoring leakage, and sparse-strata pair-retention audit across 10 TCGA cancers.} Site-stratified partial likelihood discards a mean of 89.0\% of comparable risk-set pairs, explaining why high-dimensional SISC-Cox alone stalls on OS despite reducing within-stage censoring leakage in 8 of 10 cancers.}
+\caption*{\textbf{Supplementary Table S3 \textbar{} Informative institutional censoring audit, within-stage censoring leakage, and sparse-strata pair-retention audit across 10 TCGA cancers.} Site-stratified partial likelihood discards a mean of 89.0\% of comparable risk-set pairs; ``Sites Drop'' denotes the percentage of cohort-specific TSS strata excluded from stratified risk sets because they contain $<2$ patients or 0 death events.}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 \textbf{Cancer} & \textbf{$N$} & \textbf{Pair Loss} & \textbf{Sites Drop} & \textbf{Cens--Mort $\rho$ ($P$)} & \textbf{Leak Std} & \textbf{Leak SISC} & \textbf{AUC2y Std} & \textbf{AUC2y SISC} \\
@@ -175,7 +175,7 @@ L2-norm pool & ChronoDistill vs. Std & +0.036 [+0.008, +0.068] & 0.0146 & +0.031
 
 \begin{table}[H]
 \centering\sffamily\scriptsize
-\caption*{\textbf{Supplementary Table S5 \textbar{} External CPTAC-3 incremental clinical utility, age/stage-adjusted multivariable Cox, orthogonal biological RNA teacher (OrthRNA), IPCW-IBS, and fixed-cutoff external hazard ratios.}}
+\caption*{\textbf{Supplementary Table S5 \textbar{} External CPTAC-3 incremental clinical utility, age/stage-adjusted multivariable Cox, orthogonal biological RNA teacher (OrthRNA), Hajek-normalized IPCW-IBS, and fixed-cutoff external hazard ratios.}}
 \begin{tabular}{@{}lcccccccc@{}}
 \toprule
 \textbf{Cancer} & \textbf{$N$ (Deaths)} & \textbf{Clin} & \textbf{Clin+Std} & \textbf{Clin+Chrono} & \textbf{MV HR (LR $P$)} & \textbf{OrthRNA} & \textbf{IBS (Std$\to$Ch)} & \textbf{Fix-HR (Std$\to$Ch)} \\
@@ -210,7 +210,7 @@ LUSC & 97 & 102 & 97.9\% & 0.528 $\to$ 0.481 & 0.545 & 0.513 & \textbf{0.547} \\
 
 \begin{table}[H]
 \centering\sffamily\scriptsize
-\caption*{\textbf{Supplementary Table S7 \textbar{} Demographic and molecular subgroup fairness audit across CPTAC-3, METABRIC, and OncoSG.} All external models were evaluated zero-shot without recalibration.}
+\caption*{\textbf{Supplementary Table S7 \textbar{} Demographic and molecular subgroup fairness audit across CPTAC-3, METABRIC, and OncoSG.} All external models were evaluated zero-shot without recalibration. OncoSG LUAD subgroup models use fixed $\lambda_2 = 50$ on the 273 matched hallmark genes (yielding overall $C = 0.596$ versus $0.591$ under nested-CV $\lambda_2$ in Table~2); note modest event counts in OncoSG \textit{EGFR}-mutant ($17$ deaths).}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 \textbf{Cohort / Modality} & \textbf{Subgroup} & \textbf{$N$} & \textbf{Deaths} & \textbf{Std Cox C} & \textbf{Mitigated C} \\
@@ -244,7 +244,7 @@ OncoSG East Asian LUAD (281-gene RNA) & EGFR Wildtype & 76 & 25 & 0.546 & -- \\
 
 \begin{table}[H]
 \centering\sffamily\scriptsize
-\caption*{\textbf{Supplementary Table S8 \textbar{} Exact pinned HuggingFace dataset and foundation-model commit SHAs, PROBAST+AI safeguards, and CLAIM~2024 pathology reporting checklist.}}
+\caption*{\textbf{Supplementary Table S8 \textbar{} Exact pinned HuggingFace dataset and foundation-model commit SHAs, PROBAST+AI domain safeguards, and CLAIM~2024 pathology reporting items.}}
 \begin{tabular}{@{}p{2.1in}p{4.5in}@{}}
 \toprule
 \textbf{Resource / Standard} & \textbf{Pinned Commit SHA / Compliance Verification} \\
@@ -257,8 +257,8 @@ OncoSG East Asian LUAD (281-gene RNA) & EGFR Wildtype & 76 & 25 & 0.546 & -- \\
 \texttt{MahmoodLab/UNI2-h} & \texttt{d517a8dd47902dd7c308b3c36f63bce47e7b9a43} \\
 \texttt{paige-ai/Virchow2} & \texttt{3158645804b69e3f3bc4439d4116edddf0840a72} \\
 \midrule
-\textbf{PROBAST+AI (BMJ 2025)} & Low risk of bias across all 4 domains: (1) Participants: consecutive registry diagnostic cases with follow-up $>0$; (2) Predictors: baseline-only at deployment, zero test-time hospital IDs or clinical tables; (3) Outcome: curated TCGA-CDR/GDC/cBioPortal OS/DSS/PFS; (4) Analysis: nested hospital-disjoint CV, out-of-fold concept fitting, zero-shot external validation, calibration/IBS/DCA, and subgroup fairness. \\
-\textbf{CLAIM 2024 (WSI)} & 20$\times$ non-overlapping $256\times 256$ tissue tiles via TRIDENT tissue segmentation; deterministic primary diagnostic slide selection (\texttt{-DX1}); patient-level non-overlapping splits; external cross-consortium CPTAC-3 validation; both mean/L2 pooling and Gated-ABMIL evaluated. \\
+\textbf{PROBAST+AI (BMJ 2025)} & Domain safeguards implemented with explicit caveats: (1) Participants: retrospective multi-center consortium cohorts with follow-up $>0$ (noting non-consecutive frozen-tissue selection in TCGA); (2) Predictors: baseline-only at deployment, zero test-time hospital IDs or clinical tables; (3) Outcome: curated TCGA-CDR/GDC/cBioPortal OS/DSS/PFS; (4) Analysis: nested hospital-disjoint CV, out-of-fold concept fitting, zero-shot external validation, Hajek IPCW-IBS/DCA, and subgroup fairness (noting modest single-cohort CPTAC-3 event counts in Limitations). \\
+\textbf{CLAIM 2024 (WSI)} & 20$\times$ non-overlapping $256\times 256$ tissue tiles via TRIDENT tissue segmentation; deterministic primary diagnostic slide selection (\texttt{-DX1}); patient-level non-overlapping splits; external cross-consortium CPTAC-3 validation; both mean/$\ell_2$ pooling and a subsampled Gated-ABMIL sensitivity check evaluated. \\
 \bottomrule
 \end{tabular}
 \end{table}
