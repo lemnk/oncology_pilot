@@ -69,7 +69,7 @@ Across five independent randomized hospital-disjoint 5-fold \texttt{GroupKFold} 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{../results/figures/figS2_censoring_proof_and_calibration_dca.pdf}
-  \caption*{\textbf{Supplementary Fig.~S2 \textbar{} Informative institutional censoring proof, within-stage censoring leakage, external CPTAC-3 calibration, and Decision Curve Analysis.} \textbf{a}, Spearman rank correlation $\rho$ between site-level censoring hazard and site-level mortality hazard across 10 TCGA cancers (negative in 9 of 10 cancers; asterisks indicate two-sided $P < 0.05$). \textbf{b}, Within-stage reverse-Cox censoring leakage $|C_{\mathrm{cens}} - 0.5|$ comparing standard Cox (open terracotta circles, mean 0.061) against SISC-Cox (filled navy diamonds, mean 0.053; reduced in 8 of 10 cancers). \textbf{c}, External zero-shot CPTAC-3 IPCW Integrated Brier Score (lower is better) across five cancers for standard Cox (0.345), SISC-Cox (0.315), ChronoDistill (0.308), and clinical-only Cox (0.296). \textbf{d}, Mean 5-cancer CPTAC-3 Decision Curve Analysis net benefit across 2-year risk threshold probabilities from 10\% to 50\%.}
+  \caption*{\textbf{Supplementary Fig.~S2 \textbar{} Informative institutional censoring proof, within-stage censoring leakage, external CPTAC-3 calibration, and Decision Curve Analysis.} \textbf{a}, Spearman rank correlation $\rho$ between site-level censoring hazard and site-level mortality hazard across 10 TCGA cancers (negative in 9 of 10 cancers; asterisks indicate two-sided $P < 0.05$). \textbf{b}, Within-stage reverse-Cox censoring leakage $|C_{\mathrm{cens}} - 0.5|$ comparing standard Cox (open terracotta circles, mean 0.061) against SISC-Cox (filled navy diamonds, mean 0.053; reduced in 8 of 10 cancers). \textbf{c}, External zero-shot CPTAC-3 Hajek-normalized IPCW Integrated Brier Score (lower is better; dashed line denotes 0.25 null threshold) across five cancers for standard Cox (0.229), SISC-Cox (0.210), ChronoDistill (0.205), and clinical-only Cox (0.198). \textbf{d}, Mean 5-cancer CPTAC-3 Decision Curve Analysis net benefit across 2-year risk threshold probabilities from 10\% to 50\%.}
 \end{figure}
 
 \begin{figure}[H]
@@ -180,13 +180,13 @@ L2-norm pool & ChronoDistill vs. Std & +0.036 [+0.008, +0.068] & 0.0146 & +0.031
 \toprule
 \textbf{Cancer} & \textbf{$N$ (Deaths)} & \textbf{Clin} & \textbf{Clin+Std} & \textbf{Clin+Chrono} & \textbf{MV HR (LR $P$)} & \textbf{OrthRNA} & \textbf{IBS (Std$\to$Ch)} & \textbf{Fix-HR (Std$\to$Ch)} \\
 \midrule
-GBM & 98 (72) & 0.595 & 0.604 & \textbf{0.609} & 1.16 (0.165) & 0.530 & 0.263 $\to$ 0.263 & 0.97 $\to$ 1.06 \\
-PAAD & 102 (81) & 0.562 & 0.569 & \textbf{0.566} & 1.05 (0.665) & 0.528 & 0.410 $\to$ 0.316 & 1.05 $\to$ 1.23 \\
-HNSC & 104 (40) & 0.573 & 0.545 & \textbf{0.571} & 1.05 (0.804) & -- & 0.329 $\to$ 0.340 & 1.14 $\to$ 1.20 \\
-LUAD & 103 (25) & 0.735 & 0.728 & \textbf{0.748} & 1.29 (0.204) & 0.603 & 0.334 $\to$ 0.346 & 1.17 $\to$ 1.14 \\
-LUSC & 102 (32) & 0.593 & 0.615 & \textbf{0.648} & 1.45 (0.048) & 0.620 & 0.387 $\to$ 0.273 & 1.16 $\to$ 2.49 \\
+GBM & 98 (72) & 0.595 & 0.604 & \textbf{0.609} & 1.16 (0.165) & 0.530 & 0.233 $\to$ 0.233 & 0.97 $\to$ 1.06 \\
+PAAD & 102 (81) & 0.562 & 0.569 & \textbf{0.566} & 1.05 (0.665) & 0.528 & 0.307 $\to$ 0.240 & 1.05 $\to$ 1.23 \\
+HNSC & 104 (40) & 0.573 & 0.545 & \textbf{0.571} & 1.05 (0.804) & -- & 0.207 $\to$ 0.215 & 1.14 $\to$ 1.20 \\
+LUAD & 103 (25) & 0.735 & 0.728 & \textbf{0.748} & 1.29 (0.204) & 0.603 & 0.174 $\to$ 0.180 & 1.17 $\to$ 1.14 \\
+LUSC & 102 (32) & 0.593 & 0.615 & \textbf{0.648} & 1.45 (0.048) & 0.620 & 0.226 $\to$ 0.159 & 1.16 $\to$ 2.49 \\
 \midrule
-\textbf{Mean (5 cancers)} & 509 (250) & 0.611 & 0.612 & \textbf{0.628} & 1.20 & 0.570 & 0.345 $\to$ \textbf{0.308} & 1.10 $\to$ \textbf{1.42} \\
+\textbf{Mean (5 cancers)} & 509 (250) & 0.611 & 0.612 & \textbf{0.628} & 1.20 & 0.570 & 0.229 $\to$ \textbf{0.205} & 1.10 $\to$ \textbf{1.42} \\
 \bottomrule
 \end{tabular}
 \end{table}

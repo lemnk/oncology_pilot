@@ -133,7 +133,7 @@ def ipcw_brier_at_horizon(t_tr, e_tr, t_te, e_te, surv_prob_te, horizon):
     valid = case | ctrl
     if valid.sum() < 10:
         return np.nan
-    return float(np.mean(w[valid] * (y[valid] - surv_prob_te[valid]) ** 2))
+    return float(np.sum(w[valid] * (y[valid] - surv_prob_te[valid]) ** 2) / max(np.sum(w[valid]), 1e-12))
 
 
 def ipcw_ibs(t_tr, e_tr, eta_tr, t_te, e_te, eta_te, horizons=(12.0, 24.0, 36.0, 48.0, 60.0)):
