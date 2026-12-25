@@ -78,6 +78,7 @@ def build_fig1():
     df_gat_dss = pd.read_csv(f"{RES_DIR}/step1_clean_GatorTron_DSS.csv")
     df_cap = pd.read_csv(f"{RES_DIR}/step1_act3_clean_vs_cap.csv")
     df_senmo = pd.read_csv(f"{RES_DIR}/step1_senmo_leakage_audit.csv")
+    df_clean_rna = pd.read_csv(f"{RES_DIR}/v2_clean_rna_site_probe.csv")
 
     fig, axes = plt.subplots(2, 2, figsize=(7.09, 5.35))
     plt.subplots_adjust(hspace=0.42, wspace=0.34)
@@ -85,8 +86,9 @@ def build_fig1():
     # a: Hospital classification accuracy across representations (Cleveland dot-stem)
     ax = axes[0, 0]
     items = [
+        ("Clean 281-gene RNA", df_clean_rna["clean_rna_site_acc"].mean() * 100, TEAL, "v"),
         ("CAP clinical schema (5-d)", df_cap["CAPSiteAcc"].mean() * 100, TEAL, "D"),
-        ("SeNMo multi-omics (48-d)", df_fp["SeNMo_Acc"].mean() * 100, GRAY, "s"),
+        ("SeNMo (leaked OS, 48-d)", df_fp["SeNMo_Acc"].mean() * 100, GRAY, "s"),
         ("Sparse UNI WSI (1,024-d)", df_fp["UNI_Acc"].mean() * 100, NAVY, "^"),
         ("Filtered regex text (16-d)", df_cap["RepSiteAcc"].mean() * 100, OCHRE, "o"),
         ("GatorTron report (1,024-d)", df_fp["GatorTron_Acc"].mean() * 100, RUST, "o"),
@@ -98,14 +100,14 @@ def build_fig1():
     ax.axvline(10.0, color=GRAY, ls="--", lw=0.6, zorder=1)
     ax.hlines(y, 0, vals, color=LGRAY, lw=1.0, zorder=2)
     for i, (lbl, v, col, mk) in enumerate(items):
-        ax.scatter([v], [i], color=col, marker=mk, s=24, zorder=4, linewidths=0.5, edgecolors=BLACK)
-        ax.text(v + 2.0, i, f"{v:.1f}%", va="center", ha="left", fontsize=6.6, color=BLACK)
+        ax.scatter([v], [i], color=col, marker=mk, s=22, zorder=4, linewidths=0.5, edgecolors=BLACK)
+        ax.text(v + 2.0, i, f"{v:.1f}%", va="center", ha="left", fontsize=6.5, color=BLACK)
     ax.set_yticks(y)
     ax.set_yticklabels([it[0] for it in items])
     ax.set_xlim(0, 114)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xlabel("Submitting hospital accuracy (%)")
-    panel_label(ax, "a", x=-0.42, y=1.04)
+    panel_label(ax, "a", x=-0.44, y=1.04)
 
     # b: Random vs unseen-hospital concordance drop across 10 cancers
     ax = axes[0, 1]
