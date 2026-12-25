@@ -142,8 +142,8 @@ def build_tex():
         abmil_block = (
             "\\begin{table}[H]\n"
             "\\centering\\sffamily\\scriptsize\n"
-            "\\caption*{\\textbf{Supplementary Table S6 \\textbar{} Gated Attention Multiple-Instance Learning (ABMIL) versus Mean-Pooled UNI2-h Pathology Encoders (TCGA $\\to$ CPTAC-3).} "
-            "128-patch UNI2-h bags per slide trained end-to-end with PyTorch Gated-ABMIL (128-unit hidden projection, 64-unit gated attention, dropout 0.25, 3-seed ensemble) under standard Cox partial likelihood versus within-site-standardized ChronoDistill.}\n"
+            "\\caption*{\\textbf{Supplementary Table S6 \\textbar{} Subsampled Gated Attention Multiple-Instance Learning (ABMIL) sensitivity check versus Mean-Pooled UNI2-h Pathology Encoders (TCGA $\\to$ CPTAC-3).} "
+            "128-patch UNI2-h bags per slide trained end-to-end with PyTorch Gated-ABMIL (128-unit hidden projection, 64-unit gated attention, dropout 0.25, 3-seed ensemble) across 100\\% of GBM ($N=193$), 90\\% of PAAD ($N=156/174$), and a deterministic 97-slide LUSC subset (bounded by raw multi-patch HDF5 streaming and CPU training budget) under standard Cox partial likelihood versus within-site-standardized ChronoDistill.}\n"
             "\\begin{tabular}{@{}lrrrrrrr@{}}\n"
             "\\toprule\n"
             "\\textbf{Cancer} & \\textbf{$N_{\\text{TCGA}}$} & \\textbf{$N_{\\text{CPTAC}}$} & \\textbf{ABMIL Site Acc.} & \\textbf{TCGA Rand$\\to$Unseen} & \\textbf{Mean Std} & \\textbf{ABMIL Std} & \\textbf{ABMIL Chrono} \\\\\n"
